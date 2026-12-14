@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aviso Laboratorio RX</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;padding-top:50px">
+
+<h1>AVISO DE TURNO</h1>
+
+<button onclick="avisarLab()"
+style="font-size:30px;padding:30px;background:#2196F3;color:white;border:none;border-radius:10px;margin:20px;">
+🧪 Hay muestras de laboratorio
+</button>
+
+<br>
+
+<button onclick="avisarRx()"
+style="font-size:30px;padding:30px;background:#4CAF50;color:white;border:none;border-radius:10px;">
+📷 Hay orden de RX
+</button>
+
+<p id="estado"></p>
+
+<script>
+
+function avisarLab() {
+
+fetch("https://ntfy.sh/sar-lv-rx-lab-pablo-x8k42", {
+method:"POST",
+body:"🔬 Hay muestras de laboratorio esperando"
+});
+
+document.getElementById('estado').innerHTML =
+"✅ Aviso enviado";
+
+}
+
+function avisarRx() {
+
+fetch("https://ntfy.sh/TU-CANAL-SECRETO", {
+method:"POST",
+body:"📷 Hay una orden de RX esperando"
+});
+
+document.getElementById('estado').innerHTML =
+"✅ Aviso enviado";
+
+}
+
+</script>
+
+</body>
+</html>
